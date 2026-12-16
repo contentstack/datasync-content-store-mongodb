@@ -12,6 +12,9 @@ interface IMongoConfig {
     };
     collectionName?: string;
     indexes?: any;
+    backwardCompatibility?: boolean;
+    createIndexes?: boolean;
+    assetMetadataOnly?: boolean;
     [propName: string]: any;
 }
 export declare class Mongodb {
@@ -20,11 +23,15 @@ export declare class Mongodb {
     readonly client: any;
     readonly config: IMongoConfig;
     readonly _config: any;
+    private readonly indexed;
     constructor(mongodb: any, assetStore: any, config: IMongoConfig, appConfig: any);
+    ensureStartupIndexes(): Promise<void>;
+    private ensureIndexes;
+    private upsertDocument;
     publish(data: any): Promise<any>;
-    publishAsset(data: any): Promise<unknown>;
-    updateContentType(contentType: any): Promise<unknown>;
-    publishEntry(entry: any): Promise<unknown>;
+    publishAsset(data: any): Promise<any>;
+    updateContentType(contentType: any): Promise<any>;
+    publishEntry(entry: any): Promise<any>;
     unpublish(data: any): Promise<any>;
     delete(data: any): Promise<unknown>;
     private unpublishEntry;

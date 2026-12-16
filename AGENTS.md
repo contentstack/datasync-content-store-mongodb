@@ -18,7 +18,7 @@
 | Build | `tsc -b` via `npm run compile`; output `dist/`, declarations `typings/` |
 | Tests | Jest + ts-jest; tests under `test/**/*.ts` (`jest.config.js`) |
 | Lint / coverage | TSLint (`tslint.json`, `npm run tslint`); Jest collects coverage to `coverage/` (HTML + JSON) |
-| Other | Node; MongoDB driver `mongodb` ^6.x; runtime per `package.json` `engines` (README recommends Node 20+) |
+| Other | Node; MongoDB driver `mongodb` ^7.x; runtime per `package.json` `engines` (Node 20.19+) |
 
 ## Commands (quick reference)
 

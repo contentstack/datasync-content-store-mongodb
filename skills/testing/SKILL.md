@@ -26,7 +26,7 @@ description: Use for Jest tests, fixtures under test/, and coverage settings for
 
 ### Running
 
-- Use `npm test` (includes compile via `pretest`). For watch mode, use `npx jest --watch` if needed locally (not defined as an npm script).
+- Use `npm test` (includes compile via `pretest`). For watch mode, use `npm test -- --watch`. Plain `npx jest` breaks tests that connect: driver 7 needs the `--experimental-vm-modules` flag that the script sets.
 
 ### Credentials
 

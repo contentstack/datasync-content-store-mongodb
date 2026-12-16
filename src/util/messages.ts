@@ -13,11 +13,11 @@
 export const MESSAGES = {
   // Connection messages
   CONNECTION: {
-    URL: 'Connection URL',
+    HOSTS: 'Connection hosts',
     DB_NAME: 'Database name',
     COLLECTION_NAMES: 'Collection names',
-    DB_OPTIONS: 'Database options',
-    SUCCESS: (connectionUri: string) => `MongoDB connection to ${connectionUri} established successfully.`,
+    OPTIONS_REMOVED: (names: string[]) => `Removed connection options that the MongoDB driver 7 does not support: ${names.join(', ')}.${names.indexOf('sslValidate') !== -1 ? ' Certificate validation is on again. To allow invalid certificates set tlsAllowInvalidCertificates: true (the opposite value of sslValidate).' : ''}`,
+    SUCCESS: (hosts: string) => `MongoDB connection${hosts ? ' to ' + hosts : ''} established successfully.`,
   },
 
   // MongoDB connector messages

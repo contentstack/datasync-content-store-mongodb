@@ -5,8 +5,8 @@
 */
 
 import Debug from 'debug'
-import { isEmpty, isPlainObject, merge } from 'lodash'
 import { Db, MongoClient } from 'mongodb'
+import { describeHosts, removeLegacyOptions } from './util/mask'
 import { validateMongodbConfig } from './util/validations'
 import { MESSAGES } from './util/messages'
 
@@ -16,11 +16,6 @@ interface IMongo {
   client: any
 }
 
-let indexes = {
-  _content_type_uid: 1,
-  uid: 1,
-}
-
 const instance: IMongo = ({} as any)
 
 /**
@@ -28,7 +23,7 @@ const instance: IMongo = ({} as any)
  * {Singleton}: Establishes connection to mongodb
  * @description
  * Handles config validation and connection establishment with mongo server.
- * Also, creates indexes on connection
+ * Indexes are created by the Mongodb class, see indexes.ts
  * @param {Object} config - Content connector config
  */
 export const connect = (config) => {
@@ -41,23 +36,23 @@ export const connect = (config) => {
       validateMongodbConfig(mongoConfig)
       const connectionUri = mongoConfig.url || mongoConfig.uri
       const dbName = mongoConfig.dbName
-      const options = mongoConfig.options
+      const cleaned = removeLegacyOptions(mongoConfig.options)
+      const options = cleaned.options
+      if (cleaned.removed.length) {
+        console.warn(MESSAGES.CONNECTION.OPTIONS_REMOVED(cleaned.removed))
+      }
+      const hosts = describeHosts(connectionUri)
 
-      debug(MESSAGES.CONNECTION.URL, connectionUri)
+      debug(MESSAGES.CONNECTION.HOSTS, hosts)
       debug(MESSAGES.CONNECTION.DB_NAME, dbName)
       debug(MESSAGES.CONNECTION.COLLECTION_NAMES, mongoConfig.collection)
-      debug(MESSAGES.CONNECTION.DB_OPTIONS, JSON.stringify(options))
-
-      if (mongoConfig.indexes && isPlainObject(mongoConfig.indexes) && !(isEmpty(mongoConfig.indexes))) {
-        indexes = merge(indexes, mongoConfig.indexes)
-      }
 
       const client = new MongoClient(connectionUri, options)
 
       return client.connect().then(() => {
         instance.db = client.db(dbName)
         instance.client = client
-        console.info(MESSAGES.CONNECTION.SUCCESS(connectionUri))
+        console.info(MESSAGES.CONNECTION.SUCCESS(hosts))
 
         return resolve(instance)
       })

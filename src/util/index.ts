@@ -95,16 +95,40 @@ export const filterContentTypeKeys = (contentType) => {
   return filter('contentType', contentType)
 }
 
+// Locale codes are letters, digits, hyphen and underscore. A dot would break the
+// `<locale>.<collection>` naming, a dollar sign or a null byte is illegal in a collection name.
+const LOCALE_PATTERN = /^[A-Za-z0-9_-]{1,64}$/
+const COLLECTION_PATTERN = /^[^$\u0000]{1,120}$/
+
+/**
+ * @summary Validate the values a collection name is built from
+ */
+export const assertCollectionParts = (locale: any, collectionName: any) => {
+  if (typeof locale !== 'string' || !LOCALE_PATTERN.test(locale)) {
+    throw new Error('locale must be a string of letters, digits, hyphen or underscore (max 64)')
+  }
+  if (typeof collectionName !== 'string' || !COLLECTION_PATTERN.test(collectionName)
+    || collectionName.indexOf('system.') === 0) {
+    throw new Error('collection name must be a non empty string without $ or null characters')
+  }
+}
+
 export const getCollectionName = ({ locale, _content_type_uid }) => {
   const collection = getConfig().contentStore.collection
+  let name: string
   switch (_content_type_uid) {
-    case '_assets': 
-      return `${locale}.${collection.asset}`
+    case '_assets':
+      name = collection.asset
+      break
     case '_content_types':
-      return `${locale}.${collection.schema}`
+      name = collection.schema
+      break
     default:
-    return `${locale}.${collection.entry}`
+      name = collection.entry
   }
+  assertCollectionParts(locale, name)
+
+  return `${locale}.${name}`
 }
 
 export const getLocalesFromCollections = (collections: {name: string, type: string}[]) => {
@@ -115,7 +139,8 @@ export const getLocalesFromCollections = (collections: {name: string, type: stri
     const name = collection.name
     const namedArr = name.split('.')
     const locale: string = namedArr.splice(0, 1)[0]
-    if (namedArr.length > 0) {
+    // collections of other tools (for example 'my backup.contents') are not ours
+    if (namedArr.length > 0 && LOCALE_PATTERN.test(locale)) {
       const newCollectionName = namedArr.join('.')
 
       if (newCollectionName === collectionConfig.schema) {

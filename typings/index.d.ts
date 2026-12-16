@@ -27,6 +27,9 @@ interface IMongoConfig {
     };
     collectionName?: string;
     indexes?: any;
+    backwardCompatibility?: boolean;
+    createIndexes?: boolean;
+    assetMetadataOnly?: boolean;
     [propName: string]: any;
 }
 interface IConfig {
