@@ -21,6 +21,7 @@ export declare const sanitizeConfig: (config: IConfig) => IConfig;
 export declare const filterAssetKeys: (asset: any) => any;
 export declare const filterEntryKeys: (entry: any) => any;
 export declare const filterContentTypeKeys: (contentType: any) => any;
+export declare const assertCollectionParts: (locale: any, collectionName: any) => void;
 export declare const getCollectionName: ({ locale, _content_type_uid }: {
     locale: any;
     _content_type_uid: any;

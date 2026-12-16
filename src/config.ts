@@ -10,6 +10,18 @@
  */
 export const config = {
   contentStore: {
+    // true keeps the old behaviour of the fixes behind this option (publish uses $set).
+    // false turns the new behaviour on (publish replaces the document).
+    backwardCompatibility: true,
+    // Set to false to skip index creation (for example when a DBA owns the indexes).
+    createIndexes: true,
+    // Set to true to store asset metadata without downloading the file with the asset store.
+    assetMetadataOnly: false,
+    // Key pattern of the lookup index. Keys given by the user are added to it.
+    indexes: {
+      _content_type_uid: 1,
+      uid: 1,
+    },
     collection: {
       asset: 'contents',
       entry: 'contents',
@@ -34,6 +46,7 @@ export const config = {
     options: {
       connectTimeoutMS: 15000,
       noDelay: true,
+      serverSelectionTimeoutMS: 30000,
     },
     unwantedKeys: {
       asset: {

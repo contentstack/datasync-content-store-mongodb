@@ -1,13 +1,13 @@
 {
   "name": "@contentstack/datasync-content-store-mongodb",
   "author": "Contentstack Ecosystem <ecosystem@contentstack.com>",
-  "version": "1.0.14",
+  "version": "2.0.0",
   "description": "Contentstack datasync's mongodb library. Helps to store contents in mongodb",
   "main": "dist/index.js",
   "dependencies": {
     "debug": "^4.4.3",
     "lodash": "^4.18.1",
-    "mongodb": "^6.21.0"
+    "mongodb": "^7.10.1"
   },
   "devDependencies": {
     "@types/debug": "0.0.31",
@@ -30,11 +30,11 @@
     "compile": "tsc -b tsconfig.json",
     "pretest": "npm run clean && npm run compile",
     "tslint": "npx tslint -c tslint.json 'src/**/*.ts'",
-    "test": "jest --detectOpenHandles --verbose --colors",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --detectOpenHandles --verbose --colors",
     "pre-commit": "husky install && husky && chmod +x .husky/pre-commit"
   },
   "engines": {
-    "node": ">=8"
+    "node": ">=20.19.0"
   },
   "publishConfig": {
     "access": "public"

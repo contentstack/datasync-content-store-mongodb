@@ -5,11 +5,11 @@
 */
 export declare const MESSAGES: {
     CONNECTION: {
-        URL: string;
+        HOSTS: string;
         DB_NAME: string;
         COLLECTION_NAMES: string;
-        DB_OPTIONS: string;
-        SUCCESS: (connectionUri: string) => string;
+        OPTIONS_REMOVED: (names: string[]) => string;
+        SUCCESS: (hosts: string) => string;
     };
     CONNECTOR: {
         INSTANCE_CREATED: string;

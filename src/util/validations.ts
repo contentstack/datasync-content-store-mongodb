@@ -61,6 +61,8 @@ export const validateAssetPublish = (asset: IRequiredKeys) => {
   requiredUpsertKeys.forEach((key) => {
     if (!(key in asset)) {
       throw new Error(`${key} is missing in asset publish!`)
+    } else if (typeof asset[key] !== 'string') {
+      throw new Error(`${key} must be a string`)
     }
   })
 }
@@ -73,6 +75,8 @@ export const validateEntryPublish = (entry: IRequiredKeys) => {
   requiredUpsertKeys.forEach((key) => {
     if (!(key in entry)) {
       throw new Error(`${key} is missing in entry publish!`)
+    } else if (typeof entry[key] !== 'string') {
+      throw new Error(`${key} must be a string`)
     }
   })
 }
@@ -85,6 +89,8 @@ export const validateEntryRemove = (entry: IRequiredKeys) => {
   requiredRemoveKeys.forEach((key) => {
     if (!(key in entry)) {
       throw new Error(`${key} is missing in entry unpublish/delete!`)
+    } else if (typeof entry[key] !== 'string') {
+      throw new Error(`${key} must be a string`)
     }
   })
 }
@@ -97,6 +103,8 @@ export const validateAssetUnpublish = (asset: IRequiredKeys) => {
   requiredRemoveKeys.forEach((key) => {
     if (!(key in asset)) {
       throw new Error(`${key} is missing in asset unpublish!`)
+    } else if (typeof asset[key] !== 'string') {
+      throw new Error(`${key} must be a string`)
     }
   })
 }
@@ -109,6 +117,8 @@ export const validateAssetDelete = (asset: IRequiredKeys) => {
   requiredRemoveKeys.forEach((key) => {
     if (!(key in asset)) {
       throw new Error(`${key} is missing in asset delete!`)
+    } else if (typeof asset[key] !== 'string') {
+      throw new Error(`${key} must be a string`)
     }
   })
 }
@@ -122,6 +132,8 @@ export const validateContentTypeDelete = (contentType) => {
   keys.forEach((key) => {
     if (!(key in contentType)) {
       throw new Error(`${key} is missing in content type delete!`)
+    } else if (typeof contentType[key] !== 'string') {
+      throw new Error(`${key} must be a string`)
     }
   })
 }
@@ -134,6 +146,8 @@ export const validateContentTypeUpdate = (contentType) => {
   requiredUpsertKeys.forEach((key) => {
     if (!(key in contentType)) {
       throw new Error(`${key} is missing in content type upsert!`)
+    } else if (typeof contentType[key] !== 'string') {
+      throw new Error(`${key} must be a string`)
     }
   })
 }

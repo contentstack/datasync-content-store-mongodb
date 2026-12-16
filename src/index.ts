@@ -42,6 +42,9 @@ interface IMongoConfig {
   },
   collectionName?: string,
   indexes?: any,
+  backwardCompatibility?: boolean,
+  createIndexes?: boolean,
+  assetMetadataOnly?: boolean,
   [propName: string]: any
 }
 
@@ -106,7 +109,7 @@ export const start = (connector: IAssetConnector, config?: IConfig) => {
           mongoClient = new Mongodb(mongo, assetConnectorInstance, appConfig.contentStore, appConfig)
           debug(MESSAGES.CONNECTOR.INSTANCE_CREATED)
 
-          return resolve(mongoClient)
+          return mongoClient.ensureStartupIndexes().then(() => resolve(mongoClient))
         })
         .catch(reject)
     } catch (error) {

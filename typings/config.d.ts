@@ -5,6 +5,13 @@
 */
 export declare const config: {
     contentStore: {
+        backwardCompatibility: boolean;
+        createIndexes: boolean;
+        assetMetadataOnly: boolean;
+        indexes: {
+            _content_type_uid: number;
+            uid: number;
+        };
         collection: {
             asset: string;
             entry: string;
@@ -14,6 +21,7 @@ export declare const config: {
         options: {
             connectTimeoutMS: number;
             noDelay: boolean;
+            serverSelectionTimeoutMS: number;
         };
         unwantedKeys: {
             asset: {
